@@ -1,0 +1,97 @@
+{% extends 'toko/base.html' %}
+{% load toko_filters %}
+
+
+{% block content %}
+    <h1>📊 Dashboard Owner</h1>
+
+    {% if laporan.error %}
+        <div class="alert alert-error">❌ {{ laporan.error }}</div>
+    {% else %}
+        <div class="card">
+            <h2>Ringkasan Penjualan</h2>
+            <div class="stats">
+                <div class="stat">
+                    <h2>{{ laporan.total_penjualan }}</h2>
+                    <p>Total Penjualan</p>
+                </div>
+                <div class="stat green">
+                    <h2>{{ laporan.total_omzet|rupiah }}</h2>
+                    <p>Total Omzet</p>
+                </div>
+                <div class="stat red">
+                    <h2>{{ laporan.total_laba|rupiah }}</h2>
+                    <p>Total Laba</p>
+                </div>
+                <div class="stat purple">
+                    <h2>{{ laporan.paling_laku }}</h2>
+                    <p>Paling Laku</p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    <div class="card">
+        <h2>🎸 Stok Tersedia ({{ stok.count }} gitar)</h2>
+        <table>
+            <tr>
+                <th>Merk</th>
+                <th>Model</th>
+                <th>Modal</th>
+                <th>Kondisi</th>
+                <th>Tanggal Beli</th>
+            </tr>
+            {% for g in stok %}
+            <tr>
+                <td>{{ g.merk }}</td>
+                <td>{{ g.model_gitar }}</td>
+                <td>Rp {{ g.modal|floatformat:0 }}</td>
+                <td>{{ g.kondisi }}</td>
+                <td>{{ g.tanggal_beli }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" style="text-align:center">
+                    Stok kosong!
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <div class="card">
+        <h2>💰 Penjualan Terakhir</h2>
+        <table>
+            <tr>
+                <th>Tanggal</th>
+                <th>Gitar</th>
+                <th>Modal</th>
+                <th>Harga Jual</th>
+                <th>Laba</th>
+                <th>Google Sheets</th>
+            </tr>
+            {% for p in penjualan %}
+            <tr>
+                <td>{{ p.tanggal_jual }}</td>
+                <td>{{ p.gitar }}</td>
+                <td>{{ p.gitar.modal|rupiah }}</td>
+                <td>{{ p.harga_jual|rupiah }}</td>
+                <td class="badge-hijau">{{ p.laba|rupiah }}</td>
+                <td>
+                    {% if p.terkirim_sheets %}
+                        <span class="badge-hijau">✅ Terkirim</span>
+                    {% else %}
+                        <span class="badge-merah">❌ Belum</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align:center">
+                    Belum ada penjualan!
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+{% endblock content %}

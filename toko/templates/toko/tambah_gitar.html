@@ -1,0 +1,17 @@
+{% extends 'toko/base.html' %}
+
+{% block content %}
+    <h1>➕ Tambah Gitar Baru</h1>
+    <div class="card">
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-success">
+                💾 Simpan Gitar
+            </button>
+            <a href="{% url 'daftar_gitar' %}" class="btn btn-secondary">
+                Batal
+            </a>
+        </form>
+    </div>
+{% endblock content %}
